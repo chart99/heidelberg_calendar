@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heidelberg Catechism Lord’s Day Calendar</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #222;
+    --muted: #5d5d5d;
+    --card: #ffffff;
+    --border: #ddd8cc;
+    --accent: #7a1f2b;
+    --accent-fg: #ffffff;
+    --code-bg: #f1eee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17171a;
+      --fg: #e9e7e2;
+      --muted: #a9a69e;
+      --card: #202025;
+      --border: #3a3a42;
+      --accent: #d4808c;
+      --accent-fg: #17171a;
+      --code-bg: #2a2a31;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 Georgia, "Times New Roman", serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .5rem; }
+  h2 { font-size: 1.3rem; margin: 2.25rem 0 .75rem; }
+  p, li { margin: .6rem 0; }
+  .lead { color: var(--muted); font-size: 1.05rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    margin: 1.25rem 0;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-fg);
+    text-decoration: none;
+    border: 0;
+    border-radius: 8px;
+    padding: .65rem 1.1rem;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn.secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 .5rem; }
+  .urlbox {
+    display: block;
+    width: 100%;
+    background: var(--code-bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .55rem .7rem;
+    font: .92rem/1.4 Consolas, Menlo, monospace;
+    overflow-wrap: anywhere;
+  }
+  details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .2rem 1.1rem;
+    margin: .75rem 0;
+  }
+  summary { cursor: pointer; font-weight: bold; padding: .6rem 0; }
+  details[open] summary { border-bottom: 1px solid var(--border); margin-bottom: .4rem; }
+  ol { padding-left: 1.3rem; }
+  a { color: var(--accent); }
+  .small { font-size: .9rem; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: .98rem; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--border); }
+  th { font-size: .9rem; color: var(--muted); }
+  footer { margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Heidelberg Catechism Lord’s Day Calendar</h1>
+<p class="lead">A subscribable calendar for reading the Heidelberg Catechism through the year: one event every Sunday, Lord’s Day 1 through 52, starting in January 2027. A new year is added each year.</p>
+
+<p>Each event is titled like <strong>Lord’s Day 1: Q&amp;A 1-2</strong>. Its description has the catechism text for that Lord’s Day, with the Scripture proof texts listed under their footnote numbers and linked to the NIV on Bible Gateway. The cycle restarts on the first Sunday of each January.</p>
+
+<div class="card">
+  <strong>Subscribe</strong>
+  <div class="actions">
+    <a class="btn" id="webcal" href="webcal://chart99.github.io/heidelberg_calendar/heidelberg.ics">Subscribe in my calendar app</a>
+    <button class="btn secondary" id="copy" type="button">Copy calendar link</button>
+  </div>
+  <code class="urlbox" id="url">https://chart99.github.io/heidelberg_calendar/heidelberg.ics</code>
+  <p class="small" id="copied" aria-live="polite">The first button works well on iPhone, iPad and Mac. For Google Calendar and Outlook, copy the link and follow the steps below.</p>
+</div>
+
+<h2>How to subscribe</h2>
+
+<details>
+  <summary>Outlook (Windows, Mac and Outlook on the web)</summary>
+  <ol>
+    <li>Copy the calendar link above.</li>
+    <li>In Outlook, go to <strong>Calendar</strong> and choose <strong>Add calendar</strong>, then <strong>Subscribe from web</strong>.</li>
+    <li>Paste the link, then choose <strong>Import</strong> or <strong>Add</strong> and give the calendar a name.</li>
+  </ol>
+  <p><strong>Classic Outlook for Windows:</strong> File → Account Settings → Account Settings → <em>Internet Calendars</em> tab → New, then paste the link.</p>
+  <p class="small">Outlook may take several hours to show changes. The bold, larger “Q&amp;A” headings appear in Outlook for Windows; other versions show the same text without that formatting.</p>
+</details>
+
+<details>
+  <summary>Google Calendar</summary>
+  <ol>
+    <li>On a computer, open <a href="https://calendar.google.com">calendar.google.com</a>.</li>
+    <li>Next to <strong>Other calendars</strong> in the left column, click <strong>+</strong>, then <strong>From URL</strong>.</li>
+    <li>Paste the link (use the <code>https://</code> link, not a <code>webcal://</code> one) and click <strong>Add calendar</strong>.</li>
+  </ol>
+  <p class="small">Subscribing can only be set up on a computer; it then appears in the Google Calendar app on your phone. Google refreshes subscribed calendars on its own schedule, often about once a day.</p>
+</details>
+
+<details>
+  <summary>Apple Calendar (iPhone, iPad and Mac)</summary>
+  <p><strong>iPhone or iPad:</strong></p>
+  <ol>
+    <li>Tap <strong>Subscribe in my calendar app</strong> above and confirm, or go to Settings → Calendar → Accounts → Add Account → Other → <strong>Add Subscribed Calendar</strong> and paste the link.</li>
+    <li>Tap <strong>Next</strong>, then <strong>Save</strong>.</li>
+  </ol>
+  <p><strong>Mac:</strong></p>
+  <ol>
+    <li>In Calendar, choose <strong>File → New Calendar Subscription…</strong></li>
+    <li>Paste the link, click <strong>Subscribe</strong>, and choose how often to refresh (daily is fine).</li>
+  </ol>
+</details>
+
+<details>
+  <summary>Any other calendar app</summary>
+  <p>Look for an option named “Subscribe”, “Add calendar from URL”, or “Internet calendar”, and paste the link above. If the app only offers “Import”, see the next section first.</p>
+</details>
+
+<h2>Why subscribe instead of import?</h2>
+<table>
+  <tr><th></th><th>Subscribe</th><th>Import</th></tr>
+  <tr><td>Updates</td><td>Fixes and changes arrive automatically</td><td>A one-time copy that never updates</td></tr>
+  <tr><td>Duplicates</td><td>None; it stays one calendar</td><td>Importing again can create duplicates</td></tr>
+  <tr><td>Removing it</td><td>Unsubscribe once and every event disappears</td><td>Dozens of events to delete one by one</td></tr>
+  <tr><td>Keeping it tidy</td><td>Its own calendar, with its own color you can hide or show</td><td>Events mix into your personal calendar</td></tr>
+  <tr><td>Editing</td><td>Read-only</td><td>You can edit your copy</td></tr>
+</table>
+<p>A new year of Lord’s Days is added to this calendar each year, so subscribing is the better choice: you get one tidy calendar that picks up each new year automatically and is easy to remove.</p>
+<p class="small">Unsubscribing removes all of its events (past and future) from your calendar. Subscribing again brings them back.</p>
+
+<footer class="small">
+  <p>Catechism text from the Christian Reformed Church in North America, <a href="https://www.crcna.org/welcome/beliefs/confessions/heidelberg-catechism">crcna.org</a>. Scripture links open the NIV at <a href="https://www.biblegateway.com">Bible Gateway</a>.</p>
+  <!-- If your calendar file includes NIV verse text, add Biblica's required notice here, for example:
+  <p>Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.® Used by permission. All rights reserved worldwide.</p>
+  -->
+</footer>
+
+</main>
+
+<script>
+  (function () {
+    var url = "https://chart99.github.io/heidelberg_calendar/heidelberg.ics";
+    var note = document.getElementById("copied");
+    var original = note.textContent;
+    document.getElementById("copy").addEventListener("click", function () {
+      function done(ok) {
+        note.textContent = ok ? "Link copied. Paste it into your calendar app." : "Could not copy automatically. Select the link above and copy it.";
+        setTimeout(function () { note.textContent = original; }, 4000);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var r = document.createRange();
+        r.selectNodeContents(document.getElementById("url"));
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        done(ok);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
